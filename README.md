@@ -73,3 +73,37 @@ npx expo start --android
 - Abrir el calendario, consultar tareas y saltar al día elegido.
 - Desplazar la pantalla con el parallax del fondo.
 - Bloquear el tracking y el scroll de la pantalla principal mientras hay un modal abierto.
+
+
+## Exportar para Android (APK)
+
+El proyecto incluye `eas.json` con un perfil `preview` que genera un APK instalable directamente en un dispositivo Android.
+
+1. Instalar Node.js LTS si todavía no está instalado.
+2. Abrir una terminal en la carpeta del proyecto y ejecutar:
+
+```bash
+npm install
+npm install --global eas-cli
+eas login
+```
+
+3. Vincular el proyecto con la cuenta Expo y configurar EAS (solo la primera vez):
+
+```bash
+eas build:configure
+```
+
+Si el comando pregunta qué plataformas configurar, elegir **Android**. Mantener el perfil `preview` con `android.buildType` en `apk`.
+
+4. Iniciar la compilación:
+
+```bash
+eas build --platform android --profile preview
+```
+
+5. Cuando termine, abrir el enlace que muestra EAS, descargar el archivo `.apk` e instalarlo en el teléfono Android. Si Android lo solicita, permitir la instalación desde esa fuente.
+
+El APK `preview` es para instalar y compartir directamente. Para publicar en Google Play se utiliza el perfil `production`, que genera un `.aab`.
+
+**Identificador Android actual:** `com.when.organizador`. Conviene mantenerlo estable una vez que se instale o distribuya la app; para publicar en Google Play debe ser un identificador que no esté utilizado por otra aplicación.

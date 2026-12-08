@@ -23,7 +23,7 @@ export default function DayContent({
 
       <TouchableOpacity style={styles.addButton} activeOpacity={0.8} onPress={onAddTask}>
         <View style={[styles.addBar, { width: 34, height: 6 }]} />
-        <View style={[styles.addBar, { width: 6, height: 34, position: 'absolute' }]} />
+        <View style={[styles.addBar, { width: 5.5, height: 34, position: 'absolute' }]} />
       </TouchableOpacity>
 
       <View style={[styles.taskList, { paddingHorizontal: width * 0.17 }]}>

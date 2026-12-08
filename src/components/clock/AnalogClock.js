@@ -39,15 +39,15 @@ export default function AnalogClock({ size, now, tasks }) {
     .filter((a) => a.e > a.s);
 
   // Aguja de minutos: termina en una punta romboidal, no en un extremo recto.
-  const dY = c - R * 0.76;
+  const dY = c - R * 0.75;
   const dh = size * 0.022;
   const dw = size * 0.020;
   const diamond = `M ${c} ${dY - dh} L ${c + dw} ${dY} L ${c} ${dY + dh} L ${c - dw} ${dY} Z`;
 
   // Aguja de hora: triángulo invertido, con la punta hacia el centro
   // y la base ancha hacia el borde exterior del reloj.
-  const tipY = c - R * 0.54;
-  const baseY = c - R * 0.64;
+  const tipY = c - R * 0.50;
+  const baseY = c - R * 0.60;
   const tw = size * 0.025;
   const triangle = `M ${c - tw} ${baseY} L ${c + tw} ${baseY} L ${c} ${tipY} Z`;
 
