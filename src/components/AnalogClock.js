@@ -19,7 +19,7 @@ const toDeg = (min) => ((min % 720) / 720) * 360;
 
 export default function AnalogClock({ size, now, tasks }) {
   const c = size / 2;
-  const ring = 7;                   // borde grueso
+  const ring = 7;                   // aro más ancho, como en la referencia
   const R = c - ring / 2 - 2;       // radio de la línea del aro
 
   const mins = now.getHours() * 60 + now.getMinutes();
@@ -38,23 +38,23 @@ export default function AnalogClock({ size, now, tasks }) {
     }))
     .filter((a) => a.e > a.s);
 
-  // aguja de minutos: línea fina con rombo (trompo) cerca de la punta
-  const minTip = c - R * 0.82;
-  const dY = c - R * 0.73;
-  const dh = size * 0.0145;
-  const dw = size * 0.0088;
+  // Aguja de minutos: termina en una punta romboidal, no en un extremo recto.
+  const dY = c - R * 0.76;
+  const dh = size * 0.022;
+  const dw = size * 0.020;
   const diamond = `M ${c} ${dY - dh} L ${c + dw} ${dY} L ${c} ${dY + dh} L ${c - dw} ${dY} Z`;
 
-  // aguja de hora: línea gruesa con triángulo invertido en la punta
-  const apexY = c - R * 0.54;
+  // Aguja de hora: triángulo invertido, con la punta hacia el centro
+  // y la base ancha hacia el borde exterior del reloj.
+  const tipY = c - R * 0.54;
   const baseY = c - R * 0.64;
   const tw = size * 0.025;
-  const triangle = `M ${c - tw} ${baseY} L ${c + tw} ${baseY} L ${c} ${apexY} Z`;
+  const triangle = `M ${c - tw} ${baseY} L ${c + tw} ${baseY} L ${c} ${tipY} Z`;
 
   return (
     <Svg width={size} height={size}>
       {/* cristal: transparencia plana del blanco (#F0E1C9); subí/bajá fillOpacity a gusto */}
-      <Circle cx={c} cy={c} r={R} fill="#f0e1c9" fillOpacity={0.25} />
+      <Circle cx={c} cy={c} r={R} fill="#f0e1c9" fillOpacity={0.62} />
       {/* aro grueso */}
       <Circle cx={c} cy={c} r={R} stroke={colors.navy} strokeWidth={ring} fill="none" />
 
@@ -69,7 +69,7 @@ export default function AnalogClock({ size, now, tasks }) {
             key={a.id}
             d={arcPath(c, R, a1, a2)}
             stroke={a.color}
-            strokeWidth={ring + 2}
+            strokeWidth={ring + 1}
             strokeLinecap="butt"
             fill="none"
           />
@@ -95,13 +95,13 @@ export default function AnalogClock({ size, now, tasks }) {
 
       {/* aguja de minutos */}
       <G rotation={minDeg} origin={`${c}, ${c}`}>
-        <Line x1={c} y1={c} x2={c} y2={minTip} stroke={colors.navy} strokeWidth={2.6} />
+        <Line x1={c} y1={c} x2={c} y2={dY + dh} stroke={colors.navy} strokeWidth={2.8} strokeLinecap="round" />
         <Path d={diamond} fill={colors.navy} />
       </G>
 
       {/* aguja de hora: triángulo invertido */}
       <G rotation={hourDeg} origin={`${c}, ${c}`}>
-        <Line x1={c} y1={c} x2={c} y2={apexY} stroke={colors.bordo} strokeWidth={2.8} />
+        <Line x1={c} y1={c} x2={c} y2={tipY} stroke={colors.bordo} strokeWidth={2.8} strokeLinecap="round" />
         <Path d={triangle} fill={colors.bordo} />
       </G>
 
